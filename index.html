@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Bahasa Arab Kelas 5</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7ff;
+}
+
+header{
+background:linear-gradient(45deg,#ff9800,#ff4081);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+padding:15px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+nav button{
+border:none;
+background:#4CAF50;
+color:white;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.page{
+display:none;
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card h3{
+margin-bottom:10px;
+color:#ff5722;
+}
+
+.quiz-btn{
+display:block;
+width:100%;
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#2196F3;
+color:white;
+cursor:pointer;
+}
+
+.quiz-btn:hover{
+background:#1976D2;
+}
+
+.score{
+text-align:center;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+color:#4CAF50;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.memory-card{
+background:#FFD54F;
+padding:20px;
+text-align:center;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.matched{
+background:#4CAF50;
+color:white;
+}
+
+.big{
+font-size:80px;
+text-align:center;
+}
+
+.chat{
+background:#fff;
+padding:15px;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.teacher{
+background:#FFE082;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.student{
+background:#A5D6A7;
+padding:10px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 Bahasa Arab Kelas 5</h1>
+<p>Belajar Sambil Bermain</p>
+</header>
+
+<div class="score">
+Skor: <span id="score">0</span>
+</div>
+
+<nav>
+<button onclick="showPage('materi')">📖 Materi</button>
+<button onclick="showPage('kuis')">📝 Kuis</button>
+<button onclick="showPage('gambar')">🖼 Tebak Gambar</button>
+<button onclick="showPage('angka')">🔢 Tebak Angka</button>
+<button onclick="showPage('percakapan')">💬 Percakapan</button>
+<button onclick="showPage('memory')">🧠 Memory</button>
+</nav>
+
+<!-- MATERI -->
+
+<div id="materi" class="page active">
+
+<div class="card">
+<h3>Lingkungan Sekolah</h3>
+
+<ul>
+<li>مَدْرَسَة = Sekolah</li>
+<li>مَسْجِد = Masjid</li>
+<li>مَقْصَف = Kantin</li>
+<li>مَكْتَبَة = Perpustakaan</li>
+<li>حَدِيقَة = Taman</li>
+</ul>
+
+</div>
+
+<div class="card">
+<h3>Profesi</h3>
+
+<ul>
+<li>طَبِيب = Dokter</li>
+<li>فَلَّاح = Petani</li>
+<li>تَاجِر = Pedagang</li>
+<li>سَائِق = Sopir</li>
+<li>طَبَّاخ = Koki</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Letak Benda</h3>
+
+<ul>
+<li>فِي = Di dalam</li>
+<li>فَوْقَ = Di atas</li>
+<li>تَحْتَ = Di bawah</li>
+<li>أَمَامَ = Di depan</li>
+<li>وَرَاءَ = Di belakang</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- KUIS -->
+
+<div id="kuis" class="page">
+
+<div class="card">
+
+<h3>Apa arti مَدْرَسَة ?</h3>
+
+<button class="quiz-btn" onclick="cek(false)">Masjid</button>
+<button class="quiz-btn" onclick="cek(true)">Sekolah</button>
+<button class="quiz-btn" onclick="cek(false)">Taman</button>
+
+</div>
+
+<div class="card">
+
+<h3>Apa arti طَبِيب ?</h3>
+
+<button class="quiz-btn" onclick="cek(true)">Dokter</button>
+<button class="quiz-btn" onclick="cek(false)">Petani</button>
+<button class="quiz-btn" onclick="cek(false)">Guru</button>
+
+</div>
+
+</div>
+
+<!-- GAMBAR -->
+
+<div id="gambar" class="page">
+
+<div class="card">
+
+<div class="big">🏫</div>
+
+<h3>Gambar apakah ini?</h3>
+
+<button class="quiz-btn" onclick="cek(true)">مَدْرَسَة</button>
+<button class="quiz-btn" onclick="cek(false)">مَسْجِد</button>
+<button class="quiz-btn" onclick="cek(false)">حَدِيقَة</button>
+
+</div>
+
+</div>
+
+<!-- ANGKA -->
+
+<div id="angka" class="page">
+
+<div class="card">
+
+<div class="big">٧</div>
+
+<h3>Angka berapa?</h3>
+
+<button class="quiz-btn" onclick="cek(false)">5</button>
+<button class="quiz-btn" onclick="cek(true)">7</button>
+<button class="quiz-btn" onclick="cek(false)">9</button>
+
+</div>
+
+</div>
+
+<!-- PERCAKAPAN -->
+
+<div id="percakapan" class="page">
+
+<div class="chat">
+
+<div class="teacher">
+مَنْ أَنْتَ ؟
+</div>
+
+<div class="student">
+أَنَا تِلْمِيذٌ
+<br>
+Saya seorang siswa
+</div>
+
+</div>
+
+<div class="chat">
+
+<div class="teacher">
+مَا هُنَا ؟
+</div>
+
+<div class="student">
+هُنَا مَدْرَسَة
+<br>
+Ini sekolah
+</div>
+
+</div>
+
+</div>
+
+<!-- MEMORY -->
+
+<div id="memory" class="page">
+
+<div class="card">
+
+<h3>Klik semua kartu</h3>
+
+<div class="memory-grid">
+
+<div class="memory-card">مَدْرَسَة</div>
+<div class="memory-card">Sekolah</div>
+
+<div class="memory-card">مَسْجِد</div>
+<div class="memory-card">Masjid</div>
+
+<div class="memory-card">طَبِيب</div>
+<div class="memory-card">Dokter</div>
+
+<div class="memory-card">فَلَّاح</div>
+<div class="memory-card">Petani</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let score = 0;
+
+function showPage(id){
+
+let pages = document.querySelectorAll('.page');
+
+for(let i=0;i<pages.length;i++){
+pages[i].classList.remove('active');
+}
+
+document.getElementById(id).classList.add('active');
+}
+
+function cek(benar){
+
+if(benar){
+
+score += 10;
+
+document.getElementById('score').innerHTML = score;
+
+alert('Benar!');
+
+}else{
+
+alert('Salah!');
+}
+
+}
+
+let cards = document.querySelectorAll('.memory-card');
+
+for(let i=0;i<cards.length;i++){
+
+cards[i].addEventListener('click',function(){
+
+this.classList.toggle('matched');
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
